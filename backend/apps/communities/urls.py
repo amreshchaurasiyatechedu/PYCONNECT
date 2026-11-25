@@ -1,0 +1,42 @@
+from django.urls import path
+
+from .views import (
+    CommunityDeleteView,
+    CommunityInvitationCancelView,
+    CommunityInvitationInboxView,
+    CommunityInvitationResponseView,
+    CommunityInvitationsView,
+    CommunityInviteCandidatesView,
+    CommunityJoinView,
+    CommunityListCreateView,
+    CommunityMemberCheckView,
+    CommunityMemberManagementView,
+    CommunityMembersView,
+    CommunityMessageListCreateView,
+    CommunityOwnershipTransferView,
+    CommunitySettingsView,
+    CommunityShareInvitationAcceptView,
+    CommunityShareLinkView,
+    MyCommunitiesView,
+)
+
+urlpatterns = [
+    path("", CommunityListCreateView.as_view(), name="communities"),
+    path("mine/", MyCommunitiesView.as_view(), name="my-communities"),
+    path("invitations/", CommunityInvitationInboxView.as_view(), name="community-invitation-inbox"),
+    path("invitations/share/accept/", CommunityShareInvitationAcceptView.as_view(), name="community-share-accept"),
+    path("invitations/<int:pk>/accept/", CommunityInvitationResponseView.as_view(), {"action": "accept"}, name="community-invitation-accept"),
+    path("invitations/<int:pk>/decline/", CommunityInvitationResponseView.as_view(), {"action": "decline"}, name="community-invitation-decline"),
+    path("invitations/<int:pk>/", CommunityInvitationCancelView.as_view(), name="community-invitation-cancel"),
+    path("<int:pk>/invite-candidates/", CommunityInviteCandidatesView.as_view(), name="community-invite-candidates"),
+    path("<int:pk>/invitations/", CommunityInvitationsView.as_view(), name="community-invitations"),
+    path("<int:pk>/members/", CommunityMembersView.as_view(), name="community-members"),
+    path("<int:pk>/members/<int:user_id>/", CommunityMemberManagementView.as_view(), name="community-member-management"),
+    path("<int:pk>/settings/", CommunitySettingsView.as_view(), name="community-settings"),
+    path("<int:pk>/share-link/", CommunityShareLinkView.as_view(), name="community-share-link"),
+    path("<int:pk>/transfer-ownership/", CommunityOwnershipTransferView.as_view(), name="community-transfer-ownership"),
+    path("<int:pk>/", CommunityDeleteView.as_view(), name="community-delete"),
+    path("<int:pk>/join/", CommunityJoinView.as_view(), name="community-join"),
+    path("<int:pk>/membership/", CommunityMemberCheckView.as_view(), name="community-membership"),
+    path("<int:community_id>/messages/", CommunityMessageListCreateView.as_view(), name="community-messages"),
+]

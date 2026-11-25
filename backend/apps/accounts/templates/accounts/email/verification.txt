@@ -1,0 +1,8 @@
+Verify your PyConnect email address
+
+Use the following link to verify your email and activate your account:
+{% autoescape off %}
+{{ action_url }}
+{% endautoescape %}
+
+If you did not create a PyConnect account, you can ignore this message.

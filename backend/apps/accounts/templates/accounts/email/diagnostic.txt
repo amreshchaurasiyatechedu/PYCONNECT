@@ -1,0 +1,4 @@
+PyConnect email delivery test
+
+This test message was accepted by the configured email backend.
+This does not guarantee inbox delivery.
